@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050509;
+  --foreground: #f5f5fa;
+  --neon-cyan: #22d3ee;
+  --neon-magenta: #d946ef;
+  --neon-lime: #a3e635;
+  --neon-pink: #f472b6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-lime: var(--neon-lime);
+  --color-neon-pink: var(--neon-pink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 30%, rgba(217, 70, 239, 0.18), transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(163, 230, 53, 0.12), transparent 55%);
+  background-attachment: fixed;
+}
+
+@utility neon-text {
+  text-shadow:
+    0 0 8px currentColor,
+    0 0 24px currentColor,
+    0 0 48px currentColor;
+}
+
+@utility neon-border {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 16px rgba(34, 211, 238, 0.25),
+    0 0 48px rgba(217, 70, 239, 0.18);
+}
+
+@utility scene {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 50%, transparent 85%);
+}
+
+::selection {
+  background: rgba(217, 70, 239, 0.4);
+  color: white;
+}
